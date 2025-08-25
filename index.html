@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TodoLlega - Librería Especializada en Motivación y Arte Culinario</title>
+    <meta name="description" content="Descubre libros exclusivos de motivación personal y arte culinario en TodoLlega. Selección curada para adultos con buen gusto y sed de conocimiento.">
+    <meta name="keywords" content="libros motivación, arte culinario, desarrollo personal, cocina gourmet, librería especializada, autoayuda, recetas exclusivas">
+    
+    <!-- Open Graph para redes sociales -->
+    <meta property="og:title" content="TodoLlega - Librería Especializada">
+    <meta property="og:description" content="Libros de motivación y arte culinario para adultos exigentes">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://todollega.com">
+    
+    <!-- Structured Data para Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BookStore",
+        "name": "TodoLlega",
+        "description": "Librería especializada en libros de motivación personal y arte culinario",
+        "url": "https://todollega.com",
+        "telephone": "+54-11-1234-5678",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Buenos Aires",
+            "addressCountry": "AR"
+        },
+        "speciality": ["Motivación Personal", "Arte Culinario", "Desarrollo Personal"]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,219,255,0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><circle cx="30" cy="30" r="2"/></g></g></svg>');
+            animation: sparkle 20s linear infinite;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            font-size: 6rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 50%, #e9ecef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 80px rgba(255,255,255,0.5);
+            letter-spacing: -0.02em;
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        .hero-tagline {
+            font-size: 1.8rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            max-width: 600px;
+        }
+
+        .hero-visual {
+            position: relative;
+            margin: 3rem 0;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-book {
+            width: 200px;
+            height: 280px;
+            background: linear-gradient(145deg, #2c3e50, #34495e);
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 
+                0 30px 80px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transform: perspective(1000px) rotateY(-15deg);
+            animation: mainBookFloat 4s ease-in-out infinite;
+        }
+
+        .main-book::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 10px;
+            opacity: 0.8;
+        }
+
+        .main-book::after {
+            content: 'TodoLlega';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) perspective(1000px) rotateY(15deg);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .book-companion {
+            position: absolute;
+            width: 160px;
+            height: 220px;
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(231,76,60,0.3);
+        }
+
+        .book-companion:nth-child(2) {
+            top: 20px;
+            right: -50px;
+            transform: perspective(1000px) rotateY(25deg);
+            animation: companionFloat1 4s ease-in-out infinite;
+            animation-delay: 1s;
+        }
+
+        .book-companion:nth-child(3) {
+            bottom: 20px;
+            left: -50px;
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+            transform: perspective(1000px) rotateY(-25deg);
+            animation: companionFloat2 4s ease-in-out infinite;
+            animation-delay: 2s;
+            box-shadow: 0 20px 60px rgba(39,174,96,0.3);
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-weight: 500;
+        }
+
+        .hero-feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .cta-container {
+            margin-top: 3rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(255,107,107,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(255,107,107,0.6);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            box-shadow: none;
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.5);
+            box-shadow: 0 15px 35px rgba(255,255,255,0.1);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: white;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102,126,234,0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .categories .section-title {
+            color: white;
+            -webkit-text-fill-color: white;
+        }
+
+        .category-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        .category-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .category-card h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            padding: 6rem 0;
+            background: #2c3e50;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e6ed;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 15px rgba(102,126,234,0.2);
+            background: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102,126,234,0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a252f;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Animations */
+        @keyframes logoGlow {
+            from {
+                text-shadow: 0 0 80px rgba(255,255,255,0.5);
+            }
+            to {
+                text-shadow: 0 0 120px rgba(255,255,255,0.8), 0 0 200px rgba(255,255,255,0.3);
+            }
+        }
+
+        @keyframes sparkle {
+            from { transform: translateX(0); }
+            to { transform: translateX(60px); }
+        }
+
+        @keyframes mainBookFloat {
+            0%, 100% { 
+                transform: perspective(1000px) rotateY(-15deg) translateY(0px);
+            }
+            50% { 
+                transform: perspective(1000px) rotateY(-15deg) translateY(-15px);
+            }
+        }
+
+        @keyframes companionFloat1 {
+            0%, 100% { 
+                transform: perspective(1000px) rotateY(25deg) translateY(0px) translateX(0px);
+            }
+            50% { 
+                transform: perspective(1000px) rotateY(25deg) translateY(-20px) translateX(-10px);
+            }
+        }
+
+        @keyframes companionFloat2 {
+            0%, 100% { 
+                transform: perspective(1000px) rotateY(-25deg) translateY(0px) translateX(0px);
+            }
+            50% { 
+                transform: perspective(1000px) rotateY(-25deg) translateY(-25px) translateX(10px);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .features-grid,
+            .category-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">TodoLlega</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-logo">TodoLlega</h1>
+                <p class="hero-tagline">
+                    Libros que transforman mentes brillantes
+                </p>
+                
+                <div class="hero-visual">
+                    <div class="main-book">
+                        <div class="book-companion"></div>
+                        <div class="book-companion"></div>
+                    </div>
+                </div>
+
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">🎯</div>
+                        <span>Selección Curada</span>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">🧠</div>
+                        <span>Para Mentes Exigentes</span>
+                    </div>
+                    <div class="hero-feature">
+                        <div class="hero-feature-icon">👨‍🍳</div>
+                        <span>Arte Culinario Premium</span>
+                    </div>
+                </div>
+
+                <div class="cta-container">
+                    <a href="#contacto" class="cta-button">Explorar Catálogo</a>
+                    <a href="#catalogo" class="cta-button cta-secondary">Ver Especialidades</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir TodoLlega?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎯</span>
+                    <h3 class="feature-title">Selección Curada</h3>
+                    <p>Cada libro es cuidadosamente seleccionado por expertos en desarrollo personal y gastronomía de alto nivel.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🧠</span>
+                    <h3 class="feature-title">Para Mentes Inquietas</h3>
+                    <p>Contenido pensado para adultos sofisticados que buscan crecimiento intelectual y habilidades prácticas.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h3 class="feature-title">Resultados Tangibles</h3>
+                    <p>Libros que no solo inspiran, sino que proporcionan herramientas concretas para transformar tu vida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories" id="catalogo">
+        <div class="container">
+            <h2 class="section-title">Nuestras Especialidades</h2>
+            <div class="category-cards">
+                <div class="category-card">
+                    <h3>🚀 Motivación & Desarrollo Personal</h3>
+                    <p>Libros que desafían tu perspectiva y te impulsan hacia la excelencia. Desde estrategias de liderazgo hasta técnicas de productividad avanzada.</p>
+                </div>
+                <div class="category-card">
+                    <h3>👨‍🍳 Arte Culinario Gourmet</h3>
+                    <p>Técnicas culinarias sofisticadas, historia gastronómica y secretos de chefs reconocidos mundialmente. Para paladares exigentes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>¿Listo para comenzar tu transformación?</h2>
+                    <p>
+                        Comparte tus intereses específicos y te recomendaremos los libros perfectos para tu crecimiento personal y culinario. 
+                        Nuestro equipo de especialistas te contactará en 24 horas.
+                    </p>
+                    <p><strong>🎁 Consulta gratuita incluida</strong></p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo*</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="interes">Área de mayor interés*</label>
+                        <select id="interes" name="interes" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="motivacion">Motivación y Desarrollo Personal</option>
+                            <option value="culinario">Arte Culinario</option>
+                            <option value="ambos">Ambas áreas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experiencia">¿Cuál es tu nivel de experiencia?</label>
+                        <select id="experiencia" name="experiencia">
+                            <option value="">Selecciona tu nivel</option>
+                            <option value="principiante">Principiante - Recién comenzando</option>
+                            <option value="intermedio">Intermedio - Tengo alguna experiencia</option>
+                            <option value="avanzado">Avanzado - Busco contenido especializado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">¿Qué específicamente te gustaría lograr?</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos tus objetivos, intereses específicos, o cualquier pregunta sobre nuestros libros..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Solicitar Información Personalizada</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TodoLlega</h3>
+                    <p>Tu librería especializada en motivación y arte culinario</p>
+                    <p>Crecimiento intelectual para mentes exigentes</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📧 info@todollega.com</p>
+                    <p>📞 +54 11 1234-5678</p>
+                    <p>📍 Buenos Aires, Argentina</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">YouTube</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 TodoLlega. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Google Analytics y Tracking (ejemplo) -->
+    <script>
+        // Google Analytics - Reemplaza con tu ID real
+        // gtag('config', 'GA_TRACKING_ID');
+        
+        // Event tracking para formulario
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aquí validarías y enviarías el formulario
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Tracking de conversión para Google Ads
+            // gtag('event', 'conversion', {'send_to': 'AW-CONVERSION_ID/CONVERSION_LABEL'});
+            
+            // Simulación de envío exitoso
+            alert('¡Gracias por tu interés! Te contactaremos en las próximas 24 horas con recomendaciones personalizadas.');
+            
+            // Reset del formulario
+            this.reset();
+            
+            console.log('Datos del formulario:', data);
+        });
+
+        // Smooth scrolling para navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
